@@ -109,6 +109,7 @@ public final class com.mapconductor.template.TemplateDesign implements com.mapco
   public java.lang.String toString();
   public int hashCode();
   public boolean equals(java.lang.Object);
+  public com.mapconductor.template.TemplateDesign();
   public com.mapconductor.template.TemplateDesign(java.lang.String, long, kotlin.jvm.internal.DefaultConstructorMarker);
 }
 public final class com.mapconductor.template.TemplateDisplayList {
