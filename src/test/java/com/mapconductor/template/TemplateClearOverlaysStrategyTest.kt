@@ -14,11 +14,11 @@ import com.mapconductor.core.marker.MarkerRenderingStrategyInterface
 import com.mapconductor.core.marker.MarkerState
 import com.mapconductor.core.marker.OnMarkerEventHandler
 import com.mapconductor.core.marker.StrategyMarkerController
+import org.junit.Assert.assertEquals
+import org.junit.Test
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
-import org.junit.Assert.assertEquals
-import org.junit.Test
 
 /**
  * `clearOverlays()` は、クラスタリングなどの拡張モジュールが registerOverlayController で
@@ -54,7 +54,10 @@ class TemplateClearOverlaysStrategyTest {
         override val holder: MapViewHolderInterface<*, *>
             get() = throw UnsupportedOperationException("not used")
 
-        override suspend fun onAdd(data: List<MarkerOverlayRendererInterface.AddParamsInterface>) = data.map { it.state.id }
+        override suspend fun onAdd(data: List<MarkerOverlayRendererInterface.AddParamsInterface>) =
+            data.map {
+                it.state.id
+            }
 
         override suspend fun onChange(data: List<MarkerOverlayRendererInterface.ChangeParamsInterface<String>>) =
             data.map { it.current.state.id }
